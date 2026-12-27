@@ -1,0 +1,7 @@
+feature_group,num_features,validation_MAE,validation_RMSE,validation_R2
+A_base,28,28.5881,61.87,0.5502
+B_base_plus_time,40,29.5702,61.9389,0.5492
+C_base_time_lag,49,28.7338,60.3876,0.5715
+D_base_time_lag_rolling,53,28.6129,60.0753,0.5759
+E_all_candidate_features,72,28.1871,60.0002,0.577
+F_selected_final,35,26.6897,59.9009,0.5784
