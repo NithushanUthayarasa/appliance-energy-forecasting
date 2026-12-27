@@ -1,0 +1,47 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment variables and logs
+.env
+.env.*
+*.log
+
+# Model artifacts and checkpoints
+models/*.h5
+models/*.keras
+models/*.ckpt
+models/*.pkl
+models/*.joblib
+models/checkpoints/
+
+# Processed data (keep directory tracked)
+data/processed/*
+!data/processed/.gitkeep
+
+# Raw data files (keep directory structure tracked; do not commit raw dataset
+# unless redistribution is explicitly permitted by the assessment)
+data/raw/*
+!data/raw/.gitkeep
+
+# Temporary experiment files
+experiments/*.tmp
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/settings.json
