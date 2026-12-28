@@ -1,0 +1,6 @@
+rmse_rank,model,validation_mae_wh,validation_rmse_wh,validation_r2,validation_mape_percent,selected
+1,Optimized GRU L=144,26.4946,57.5064,0.5878,26.7165,True
+2,GRU L=144,27.5305,58.0475,0.58,28.4792,False
+3,CNN-LSTM L=144,27.486,59.5898,0.5574,26.9361,False
+4,Linear Regression,26.6897,59.9009,0.5784,25.8207,False
+5,LSTM L=72,29.4597,62.1248,0.5304,29.4449,False
