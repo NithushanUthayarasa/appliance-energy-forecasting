@@ -96,6 +96,33 @@ def build_lstm_model(
     return model
 
 
+def build_gru_model(
+    sequence_length: int,
+    n_features: int,
+    gru_units: int = 64,
+    dropout_rate: float = 0.20,
+    dense_units: int = 32,
+    learning_rate: float = 0.001,
+) -> keras.Model:
+    """Build the baseline GRU forecasting model matching LSTM capacity."""
+    model = keras.Sequential(
+        [
+            keras.layers.Input(shape=(sequence_length, n_features)),
+            keras.layers.GRU(gru_units),
+            keras.layers.Dropout(dropout_rate),
+            keras.layers.Dense(dense_units, activation="relu"),
+            keras.layers.Dense(1),
+        ],
+        name=f"gru_L{sequence_length}",
+    )
+    model.compile(
+        optimizer=keras.optimizers.Adam(learning_rate=learning_rate),
+        loss="mean_squared_error",
+        metrics=["mae"],
+    )
+    return model
+
+
 def train_sequence_model(
     model: keras.Model,
     x_train: np.ndarray,
