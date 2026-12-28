@@ -1,0 +1,7 @@
+stage,trial_id,gru_units,dropout,learning_rate,sequence_length,batch_size,best_epoch,epochs_trained,training_time_seconds,validation_mae_wh,validation_rmse_wh,validation_r2,validation_mape_percent,selected
+S1_capacity,T01_u32_d20_lr0.001,32,0.2,0.001,144,64,17,27,177.18,26.4946,57.5064,0.5878,26.7165,True
+S2_dropout,T05_u32_d30_lr0.001,32,0.3,0.001,144,64,16,26,234.54,26.2286,57.5367,0.5874,25.9374,False
+S3_learning_rate,T06_u32_d20_lr0.0005,32,0.2,0.0005,144,64,29,39,329.66,26.2477,57.6855,0.5852,25.7405,False
+S1_capacity,T02_u64_d20_lr0.001,64,0.2,0.001,144,64,8,18,150.43,27.5305,58.0475,0.58,28.4792,False
+S2_dropout,T04_u32_d10_lr0.001,32,0.1,0.001,144,64,13,23,147.67,27.6403,58.5717,0.5724,27.6345,False
+S1_capacity,T03_u128_d20_lr0.001,128,0.2,0.001,144,64,5,15,360.8,27.9325,58.7097,0.5704,28.0601,False

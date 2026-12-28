@@ -11,7 +11,7 @@
 
 ## 1. Objective
 
-Implement and validate a **GRU (Gated Recurrent Unit)** forecasting model under the exact same experimental protocol as the LSTM baseline to enable a fair architectural comparison across **Linear Regression**, **LSTM**, and **GRU**. GRU uses fewer gating parameters than LSTM (update and reset gates rather than separate input, forget, and output gates), making it an appealing candidate for medium-sized multivariate time series where lower parameter count can improve both generalization and training speed.
+Implement and validate a **GRU (Gated Recurrent Unit)** forecasting model under the exact same experimental protocol as the LSTM baseline to enable a fair architectural comparison across **Linear Regression**, **LSTM**, and **GRU**. GRU uses a simpler recurrent gating structure than LSTM, making it a useful alternative architecture for multivariate time-series forecasting. Its validation performance and training speed are evaluated empirically under the same experimental protocol.
 
 ## 2. Experimental Controls
 
@@ -50,7 +50,7 @@ Selected configuration (lowest validation RMSE): **`GRU_L144`** (`24`-hour lookb
 
 ## 5. LSTM vs GRU
 
-Under identical experimental controls, **every GRU sequence length outperformed every LSTM sequence length** on validation RMSE and R², while training substantially faster:
+Under identical experimental controls, every evaluated GRU sequence length achieved lower validation RMSE and higher validation R² than every evaluated LSTM sequence length, while also training faster.
 
 - **Best GRU (`L = 144`):** `RMSE = 58.0475` Wh, `MAE = 27.5305` Wh, `R² = 0.5800`, `105.89 s`
 - **Best LSTM (`L = 72`):** `RMSE = 62.1248` Wh, `MAE = 29.4597` Wh, `R² = 0.5304`, `152.05 s`
