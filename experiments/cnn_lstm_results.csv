@@ -1,0 +1,2 @@
+model,sequence_length,n_params,train_samples,validation_samples,MAE,RMSE,R2,MAPE,best_epoch,epochs_trained,training_time_seconds
+CNN-LSTM_L144,144,30337,12662,2816,27.486,59.5898,0.5574,26.9361,9,19,124.83

@@ -123,6 +123,43 @@ def build_gru_model(
     return model
 
 
+def build_cnn_lstm_model(
+    sequence_length: int,
+    n_features: int,
+    filters: int = 32,
+    kernel_size: int = 3,
+    pool_size: int = 2,
+    lstm_units: int = 64,
+    dropout_rate: float = 0.20,
+    dense_units: int = 32,
+    learning_rate: float = 0.001,
+) -> keras.Model:
+    """Build the hybrid CNN-LSTM forecasting model."""
+    model = keras.Sequential(
+        [
+            keras.layers.Input(shape=(sequence_length, n_features)),
+            keras.layers.Conv1D(
+                filters=filters,
+                kernel_size=kernel_size,
+                activation="relu",
+                padding="same",
+            ),
+            keras.layers.MaxPooling1D(pool_size=pool_size),
+            keras.layers.LSTM(lstm_units),
+            keras.layers.Dropout(dropout_rate),
+            keras.layers.Dense(dense_units, activation="relu"),
+            keras.layers.Dense(1),
+        ],
+        name=f"cnn_lstm_L{sequence_length}",
+    )
+    model.compile(
+        optimizer=keras.optimizers.Adam(learning_rate=learning_rate),
+        loss="mean_squared_error",
+        metrics=["mae"],
+    )
+    return model
+
+
 def train_sequence_model(
     model: keras.Model,
     x_train: np.ndarray,
