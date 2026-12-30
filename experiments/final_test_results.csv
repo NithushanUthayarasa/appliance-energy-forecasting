@@ -1,0 +1,3 @@
+model,role,sequence_length,test_samples,test_mae_wh,test_rmse_wh,test_r2,test_mape_percent
+Optimized GRU L=144,selected_final_model,144,2817,28.45,60.1121,0.5668,26.3503
+Linear Regression,frozen_reference_baseline,1,2817,26.8697,60.5276,0.5608,23.935
