@@ -9,7 +9,7 @@
 
 ## 1. Objective
 
-Select the final forecasting model candidate using **validation performance only**, prior to unlocking and evaluating the held-out test set. No new models are trained, no hyperparameters are modified, and no test observations are inspected during this selection step.
+Select the final forecasting model candidate using **validation performance only**, prior to final test evaluation. No new models are trained, no hyperparameters are modified, and no test observations are inspected during this selection step.
 
 The `Optimized GRU L=144` candidate evaluated in this report was obtained from the controlled, staged hyperparameter optimization documented in `notebooks/08_gru_optimization.ipynb`. This report performs the subsequent validation-only comparison and selection among all evaluated candidate models.
 

@@ -11,7 +11,7 @@
 
 ## 1. Final Selected Model
 
-The final forecasting model was selected **exclusively from validation performance** prior to unlocking the test set (see [final_model_selection.md](file:///D:/ApplianceEnergy-DeepLearning/reports/final_model_selection.md)):
+The final forecasting model was selected **exclusively from validation performance** prior to final test evaluation (see [final_model_selection.md](file:///D:/ApplianceEnergy-DeepLearning/reports/final_model_selection.md)):
 
 - **Model:** **`Optimized GRU L=144`**
 - **Architecture:** `Input(144, 35) → GRU(32) → Dropout(0.20) → Dense(32, relu) → Dense(1)` (`7,713` trainable parameters)
