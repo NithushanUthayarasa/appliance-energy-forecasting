@@ -405,6 +405,7 @@ appliance-energy-forecasting/
 ├── models/                         # Saved Keras/joblib model artifacts (local)
 ├── figures/                        # EDA, feature, modeling, training, evaluation plots
 ├── reports/                        # Stage-by-stage technical Markdown reports
+├── submission/                     # Final assessment submission PDF
 ├── requirements.txt
 ├── .gitignore
 ├── LICENSE
