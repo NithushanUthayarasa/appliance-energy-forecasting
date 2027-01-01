@@ -67,61 +67,108 @@ MAPE is reported strictly for contextual reference because low baseline applianc
 ## 4. End-to-End ML Workflow
 
 ```text
-+-----------------------------------------------------------------------------+
-| 1. RAW TIME-SERIES DATA (19,735 x 29, 10-min intervals, read-only)          |
-+-----------------------------------------------------------------------------+
-                                      |
-                                      v
-+-----------------------------------------------------------------------------+
-| 2. DATA QUALITY & EDA (hygiene, distributions, IQR outliers, ACF, collinear)|
-+-----------------------------------------------------------------------------+
-                                      |
-                                      v
-+-----------------------------------------------------------------------------+
-| 3. CHRONOLOGICAL PARTITIONING (70 / 15 / 15: 13,814 | 2,960 | 2,961)        |
-|    Independent within-split shift(-1) -> 13,813 | 2,959 | 2,960             |
-+-----------------------------------------------------------------------------+
-                                      |
-                                      v
-+-----------------------------------------------------------------------------+
-| 4. LEAKAGE-SAFE FEATURE ENGINEERING & SELECTION (72 -> 35 features)         |
-|    Historical lags, shifted rolling stats, cyclical time, domain terms      |
-+-----------------------------------------------------------------------------+
-                                      |
-                                      v
-+-----------------------------------------------------------------------------+
-| 5. TRAINING-ONLY PREPROCESSING (StandardScaler fit on 12,805 train rows)    |
-+-----------------------------------------------------------------------------+
-                                      |
-                                      v
-+-----------------------------------------------------------------------------+
-| 6. SEQUENCE CONSTRUCTION (L in {36, 72, 144, 288, 1008}; within-split)      |
-+-----------------------------------------------------------------------------+
-                                      |
-                                      v
-+-----------------------------------------------------------------------------+
-| 7. BASELINE & DEEP-LEARNING MODELING   |  TEST SET LOCKED                   |
-|    LR, RF | LSTM, GRU, CNN-LSTM        |  (excluded from selection, tuning, |
-|    Controlled Staged GRU Optimization  |   scaling, and feature ranking)    |
-+-----------------------------------------------------------------------------+
-                                      |
-                                      v
-+-----------------------------------------------------------------------------+
-| 8. VALIDATION SELECTION & MODEL FREEZE                                      |
-|    Selected by validation RMSE: Optimized GRU L=144 (T01, 7,713 params)     |
-+-----------------------------------------------------------------------------+
-                                      |
-                                      v
-+-----------------------------------------------------------------------------+
-| 9. SINGLE FINAL LOCKED TEST EVALUATION (test shape: (2817, 144, 35))        |
-|    Frozen model + frozen scalers -> zero retraining / zero tuning           |
-+-----------------------------------------------------------------------------+
-                                      |
-                                      v
-+-----------------------------------------------------------------------------+
-| 10. EVALUATION ARTIFACTS                                                    |
-|     final_test_results.csv | final_test_predictions.csv | figures | report  |
-+-----------------------------------------------------------------------------+
+                 ┌─────────────────────────────────┐
+                 │          Raw Dataset             │
+                 │ Appliance Energy Prediction     │
+                 │ 19,735 observations × 29 vars   │
+                 └────────────────┬────────────────┘
+                                  │
+                                  ▼
+                 ┌─────────────────────────────────┐
+                 │       Data Inspection & EDA     │
+                 │ • Data quality & distributions  │
+                 │ • Correlations & collinearity   │
+                 │ • Autocorrelation & time trends │
+                 │ • IQR-based outlier analysis    │
+                 └────────────────┬────────────────┘
+                                  │
+                                  ▼
+                 ┌─────────────────────────────────┐
+                 │         Preprocessing           │
+                 │ • Chronological 70/15/15 split │
+                 │ • Within-split target shifting │
+                 │ • Leakage prevention            │
+                 │ • Training-only scaling        │
+                 └────────────────┬────────────────┘
+                                  │
+                                  ▼
+                 ┌─────────────────────────────────┐
+                 │      Feature Engineering        │
+                 │ • Historical lag features       │
+                 │ • Shifted rolling statistics    │
+                 │ • Cyclical time features        │
+                 │ • Domain interaction features   │
+                 │ • Feature selection: 72 → 35    │
+                 └────────────────┬────────────────┘
+                                  │
+                                  ▼
+                 ┌─────────────────────────────────┐
+                 │      Sequence Construction      │
+                 │ • L = 36, 72, 144, 288, 1008   │
+                 │ • Within-split temporal windows │
+                 └────────────────┬────────────────┘
+                                  │
+                 ┌────────────────┴────────────────┐
+                 │                                 │
+                 ▼                                 ▼
+       ┌──────────────────────┐        ┌─────────────────────────┐
+       │   Baseline Models    │        │  Deep Learning Models   │
+       │                      │        │                         │
+       │ • Linear Regression  │        │ • LSTM                  │
+       │ • Random Forest      │        │ • GRU                   │
+       │                      │        │ • CNN-LSTM              │
+       └──────────┬───────────┘        └────────────┬────────────┘
+                  │                                 │
+                  └────────────────┬────────────────┘
+                                   ▼
+                 ┌─────────────────────────────────┐
+                 │    Validation-Based Evaluation  │
+                 │ • MAE                           │
+                 │ • RMSE                          │
+                 │ • R²                            │
+                 │ • MAPE                          │
+                 │ • Residual analysis             │
+                 └────────────────┬────────────────┘
+                                  │
+                                  ▼
+                 ┌─────────────────────────────────┐
+                 │       GRU Optimization          │
+                 │ • 6 controlled trials           │
+                 │ • Capacity                      │
+                 │ • Dropout                       │
+                 │ • Learning rate                 │
+                 │ • Validation RMSE selection     │
+                 └────────────────┬────────────────┘
+                                  │
+                                  ▼
+                 ┌─────────────────────────────────┐
+                 │          Final Model            │
+                 │                                 │
+                 │ Optimized GRU L = 144           │
+                 │ GRU units = 32                  │
+                 │ Dropout = 0.20                  │
+                 │ Learning rate = 0.001           │
+                 │ Parameters = 7,713              │
+                 └────────────────┬────────────────┘
+                                  │
+                                  ▼
+                 ┌─────────────────────────────────┐
+                 │      Locked Test Evaluation     │
+                 │                                 │
+                 │ Frozen model + frozen scalers   │
+                 │ Test sequences = 2,817          │
+                 │ No tuning / retraining          │
+                 └────────────────┬────────────────┘
+                                  │
+                                  ▼
+                 ┌─────────────────────────────────┐
+                 │        Final Test Results       │
+                 │                                 │
+                 │ MAE  = 28.4500 Wh               │
+                 │ RMSE = 60.1121 Wh               │
+                 │ R²   = 0.5668                  │
+                 │ MAPE = 26.3503%                 │
+                 └─────────────────────────────────┘
 ```
 
 ### Pipeline Stages and Engineering Objectives
